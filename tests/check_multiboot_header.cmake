@@ -1,0 +1,6 @@
+file(READ "${KERNEL}" header LIMIT 8192 HEX)
+string(TOLOWER "${header}" header)
+string(FIND "${header}" "02b0ad1b07000000f74f52e400000000000400000003000010000000" header_position)
+if(header_position EQUAL -1)
+    message(FATAL_ERROR "Multiboot v1 header with 1024x768x16 framebuffer request not found")
+endif()
